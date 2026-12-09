@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GLP-1 Brain &middot; GLP-1 文獻日報 &middot; 2026年12月9日</title>
+<meta name="description" content="2026年12月9日 GLP-1 受體促效劂文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  .subscribe-banner { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+  .subscribe-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); flex: 1; min-width: 200px; }
+  .subscribe-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .sub-icon { font-size: 28px; flex-shrink: 0; }
+  .sub-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .sub-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .sub-arrow { font-size: 18px; color: var(--accent); font-weight: 700; margin-left: auto; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .subscribe-banner { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧪</div>
+    <div class="header-text">
+      <h1>GLP-1 Brain &middot; GLP-1 文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月9日</span>
+        <span class="badge badge-count">📊 28 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA Nemotron</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日重點集中於 GLP-1RA 與 SGLT2i 真實世界心腎保護對比、Retatrutide 三重激動劑體重減輕療效整合、Semaglutide 體重減輕與心腎終點關聯性分析、青少年心理安全性真實世界證據，以及 MASH 雙重療法機制突破。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">❤️</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>GLP-1RA優於SGLT2i：真實世界肥胖分層心血管腎臟結果對比</h3>
+          <p class="journal-source">Vascular health and risk management &middot; Obesity-Stratified Cardiovascular Outcomes of GLP-1 Receptor Agonists versus SGLT2 Inhibitors in Type 2 Diabetes</p>
+          <p>龐大真實世界數據顯示，GLP-1RA在各肥胖層級及5年追蹤中，MACE、全因死亡、心衰、房顫、腎臟事件風險均顯著低於SGLT2i。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">2型糖尿病成人，新起始GLP-1RA或SGLT2i治療，依肥胖狀態分層</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">GLP-1受體促效劑</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">SGLT2抑制劑</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">1/3/5年MACE、全因死亡、心衰、房顫、周邊動脈疾病、靜脈血栓栓塞、腎臟事件、住院率</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">第二型糖尿病</span><span class="tag">心血管保護</span><span class="tag">慢性腎病</span><span class="tag">肥胖與體重</span><span class="tag">真實世界數據</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43151774/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🚀</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>Retatrutide三重激動劑：系統性評估體重減輕15%與血糖降低1.25%</h3>
+          <p class="journal-source">Naunyn-Schmiedeberg's archives of pharmacology &middot; Efficacy and safety of retatrutide in adults with overweight, obesity, or type 2 diabetes: a systematic review and meta-analysis</p>
+          <p>6項RCT整合顯示Retatrutide劑量依賴性減輕體重10.8-18.4%，HbA1c降低1.08-1.35%，但12 mg劑量腸胃副作用導致停藥顯著增加。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">過重、肥胖或2型糖尿病成人 (n=4,369)</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Retatrutide 4/9/12 mg 每週注射</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">安慰劑或主動對照</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">體重變化百分比、HbA1c、空腹血糖、血脂、血壓、腰圍、TEAE、嚴重不良事件、停藥率</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">肥胖與體重</span><span class="tag">第二型糖尿病</span><span class="tag">試驗</span><span class="tag">代謝效應</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43149865/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🎯</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>Semaglutide體重減輕與心腎終點無關聯：SOUL/FLOW事後分析</h3>
+          <p class="journal-source">Diabetes, obesity & metabolism &middot; Association Between Weight Loss and Cardiovascular and Kidney Outcomes in People With Type 2 Diabetes Treated With Semaglutide</p>
+          <p>SOUL與FLOW試驗事後分析發現，第52週體重減輕幅度(≤5%、>5-10%、>10%)與後續1年MACE或腎臟複合終點無統計學顯著關聯。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">SOUL/FLOW試驗中接受Semaglutide治療、第52週無事件且有體重數據的2型糖尿病患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Semaglutide治療52週後達到不同體重減輕幅度</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同體重減輕類別間比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">SOUL: 3-point MACE; FLOW: 腎臟複合終點(腎衰竭、eGFR下降≥50%、腎臟/心血管死亡)</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">第二型糖尿病</span><span class="tag">心血管保護</span><span class="tag">慢性腎病</span><span class="tag">肥胖與體重</span><span class="tag">試驗</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43150772/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>青少年肥胖使用GLP-1RA：真實世界證據顯示抑鬱改善且無自殺風險增加</h3>
+          <p class="journal-source">Journal of pediatric endocrinology & metabolism : JPEM &middot; GLP-1 receptor agonist use and mental health outcomes in adolescents with obesity: a retrospective review</p>
+          <p>44名青少年真實世界回顧分析：PHQ-9評分顯著下降(中位數6→1)，ASQ自殺篩查無惡化，支持短期心理安全性。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">12-21歲合併肥胖青少年，接受Liraglutide或Semaglutide治療</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">GLP-1受體促效劑治療</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">基線前後自我對照</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">PHQ-9抑鬱評分變化、ASQ自殺意念篩查結果、BMI變化</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">肥胖與體重</span><span class="tag">憂鬱症</span><span class="tag">真實世界數據</span><span class="tag">副作用</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42732089/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">🧬</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>Semaglutide結合Resmetirom治療MASH：肝臟AMPK激活協同增強療效</h3>
+          <p class="journal-source">The Journal of clinical investigation &middot; Resmetirom activates AMPK and enhances the therapeutic effect of semaglutide in mice with MASH</p>
+          <p>小鼠實驗證實雙藥併用較單藥產生更大體重減輕、更完全MASH與纖維化緩解，機制為肝臟AMPK通路激活增強脂肪酸氧化與線粒體功能。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">高脂果糖飲食誘導肥胖、胰島素抗性、MASH小鼠</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Semaglutide + Resmetirom 併用治療</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">單用Semaglutide、單用Resmetirom、載體對照</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">體重、能量消耗、葡萄糖稳態、肝組織學(MASH/纖維化)、肝粒線體功能、AMPK/ACC/ULK1/PGC1α訊號傳導</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">MASLD/MASH</span><span class="tag">代謝效應</span><span class="tag">試驗</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43153263/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">📊</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>Semaglutide改善精神健康生活品質：32項RCT荟萃分析</h3>
+          <p class="journal-source">Endocrine practice &middot; The Impact of Semaglutide on Mental Health in Adults with Type 2 Diabetes or Obesity: A Systematic Review and Meta-Analysis</p>
+          <p>48,913名受試者整合顯示Semaglutide顯著改善SF-36精神健康分數(MD 0.90)與體重相關心理社會功能(MD 4.94)，未增加精神科不良事件風險。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">2型糖尿病或過重/肥胖成人 (n=48,913)</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Semaglutide治療</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">安慰劑或主動對照</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">SF-36v2 MH/MCS分數、IWQOL-Lite-CT心理社會分數、精神科治療相關不良事件(抑鬱、焦慮、自殺、雙相情感疾病)</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">第二型糖尿病</span><span class="tag">肥胖與體重</span><span class="tag">憂鬱症</span><span class="tag">試驗</span><span class="tag">副作用</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43132340/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">🦵</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>術前GLP-1RA/SGLT2i降低全膝關節置換術後90天感染失敗風險</h3>
+          <p class="journal-source">PloS one &middot; Preoperative GLP-1 receptor agonists and SGLT2 inhibitors are associated with lower 90-day infection-related failure after total knee arthroplasty</p>
+          <p>TriNetX真實世界數據：術前6個月使用GLP-1RA(RR 0.24)或SGLT2i(RR 0.35)者，90天周圍假體關節感染或感染相關修補術風險顯著低於非使用者。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">接受初次全膝關節置換術的2型糖尿病成人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">術前6個月使用GLP-1RA或SGLT2i</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">未使用該類藥物者(PSM 1:1匹配)</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">90天複合終點：周圍假體關節感染或感染相關修補術</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">第二型糖尿病</span><span class="tag">真實世界數據</span><span class="tag">跨適應症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43153472/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#8</span>
+            <span class="emoji-icon">🍷</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>GLP-1RA治療酒精使用障礙：Semaglutide減少飲酒量與戒斷焦慮</h3>
+          <p class="journal-source">Neuropharmacology &middot; The GLP-1 receptor agonist semaglutide reduces alcohol consumption and anxiety-like behaviors during withdrawal in Marchigian Sardinian alcohol-preferring rats</p>
+          <p>嚴重偏好酒精大鼠模型顯示Semaglutide劑量依賴性減少自願飲酒，並改善戒斷期焦慮樣行為，機制涉及內側前額葉皮質GABA能傳遞抑制。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Marchigian Sardinian偏好酒精大鼠(雄性/雌性)</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Semaglutide 0.001/0.01/0.1 mg/kg 皮下注射</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">載體對照</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">雙瓶選擇飲酒量、開放場測試焦慮行為、活動量、血糖、脂肪量、杏仁核/內側前額葉GABA能傳遞</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">酒癮</span><span class="tag">成癮行為</span><span class="tag">代謝效應</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42946204/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Liraglutide合併極低熱量飲食改善抑鬱：與肝脂肪減少相關</h3>
+          <p class="journal-source">Diabetes, obesity & metabolism</p>
+          <p>12週干預顯示Liraglutide+LCD較LCD單獨治療更改善BDI抑鬱評分，改善程度與肝脂肪減少、內臟脂肪指數改善相關。</p>
+          <div class="card-footer">
+            <span class="tag">肥胖與體重</span><span class="tag">憂鬱症</span><span class="tag">代謝效應</span><span class="tag">試驗</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43136225/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🤰</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Tirzepatide早期妊娠暴露與停藥後顯著體重回升病例報告</h3>
+          <p class="journal-source">Diabetology international</p>
+          <p>病例報告：Tirzepatide停藥後妊娠期體重回升14.2 kg並合併妊娠高血壓，提醒育齡女性需足夠洗脫期與體重管理。</p>
+          <div class="card-footer">
+            <span class="tag">孕期</span><span class="tag">肥胖與體重</span><span class="tag">第二型糖尿病</span><span class="tag">副作用</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43151329/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🍷</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>GLP-1RA真實世界研究：飲酒行為減少、飲食依從改善</h3>
+          <p class="journal-source">Addictive behaviors</p>
+          <p>SEVERAL研究事後分析：44週治療期間，飲酒量顯著下降(>2單位/天比例5.4%→0%)，飲食依從性提升，情緒幸福感傾向改善。</p>
+          <div class="card-footer">
+            <span class="tag">酒癮</span><span class="tag">成癮行為</span><span class="tag">真實世界數據</span><span class="tag">食慾調控</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43008461/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🍫</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>蒲公英葉提取物促進GLP-1分泌與抑制α-葡萄糖苷酶</h3>
+          <p class="journal-source">Food research international</p>
+          <p>可可豆殼水萃取物體外抑制α-葡萄糖苷酶(IC50 41.7 μg/mL)並顯著促進結腸組織GLP-1分泌，具功能性食品開發潛力。</p>
+          <div class="card-footer">
+            <span class="tag">功能性胃腸</span><span class="tag">代謝效應</span><span class="tag">試驗</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43143354/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🥬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>甘藍葉預臨床抗糖尿病證據系統性回顧</h3>
+          <p class="journal-source">Food science & nutrition</p>
+          <p>27項預臨床研究系統性回顧：甘藍葉具抑制碳水化合物消化酵素、抗氧化、調節胰島素訊號等機制，但缺乏人體試驗證據。</p>
+          <div class="card-footer">
+            <span class="tag">功能性胃腸</span><span class="tag">代謝效應</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43151364/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩹</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Tirzepatide治療腋窩顆粒性副角化症完全緩解病例</h3>
+          <p class="journal-source">JAAD case reports</p>
+          <p>病例報告：Tirzepatide體重管理意外導致難治性腋窩顆粒性副角化症完全緩解，提示抗發炎潛力。</p>
+          <div class="card-footer">
+            <span class="tag">跨適應症</span><span class="tag">肥胖與體重</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43151018/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👁️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>GLP-1RA與IGF-1R抑制劑全身-眼部反應不一致框架</h3>
+          <p class="journal-source">Therapeutics and clinical risk management</p>
+          <p>提出六大問題框架評估GLP-1RA視網膜病變風險與Teprotumumab甲狀腺眼病治療的全身-眼部反應差異，強調基線表型與血糖軌跡重要性。</p>
+          <div class="card-footer">
+            <span class="tag">副作用</span><span class="tag">第二型糖尿病</span><span class="tag">臨床指南</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43151775/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>GLP-1RA與生酮飲食共同機制：增加脂肪氧化？</h3>
+          <p class="journal-source">International journal of obesity</p>
+          <p>觀點文章探討GLP-1RA與生酮飲食是否透過增加脂肪氧化作為共同減重機制。</p>
+          <div class="card-footer">
+            <span class="tag">肥胖與體重</span><span class="tag">代謝效應</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43149639/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📈</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>治療反應異質性不應被忽視或預設：多期交叉設計試驗說明</h3>
+          <p class="journal-source">Pharmaceutical statistics</p>
+          <p>統計學方法學論文：利用GLP-1肥胖研究等4項交叉試驗數據，說明治療反應異質性估計方法，發現胰高血糖素反應存在顯著個體差異。</p>
+          <div class="card-footer">
+            <span class="tag">試驗</span><span class="tag">代謝效應</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43150836/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>大學學歷健康鴻溝：2025年國家福祉調查發現GLP-1使用差異</h3>
+          <p class="journal-source">Population research and policy review</p>
+          <p>大規模社會調查發現非大學畢業者在51項健康指標中36項處於劣勢，包括GLP-1使用率差異，凸顯健康公平性問題。</p>
+          <div class="card-footer">
+            <span class="tag">真實世界數據</span><span class="tag">肥胖與體重</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43134597/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">❤️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>GLP-1RA和GIP/GLP-1RA心臟保護更新證據回顧</h3>
+          <p class="journal-source">Hypertension research</p>
+          <p>綜述：GLP-1RA降低ASCVD風險證據確實；Tirzepatide對MACE非劣效但優效性未證；Semaglutide/Tirzepatide改善肥胖相關HFpEF；亞裔族群ASCVD獲益較大。</p>
+          <div class="card-footer">
+            <span class="tag">心血管保護</span><span class="tag">第二型糖尿病</span><span class="tag">臨床指南</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43127017/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Medicare受益者GLP-1RA使用與神經精神結果：單藥治療風險較高</h3>
+          <p class="journal-source">Diabetes, obesity & metabolism</p>
+          <p>大型隊列研究：GLP-1RA總體輕微增加精神疾病風險(HR 1.04)，但降低物質使用障礙、癡呆、自殺/自傷風險；單藥/增量治療模式風險較高，轉換/加強模式風險較低。</p>
+          <div class="card-footer">
+            <span class="tag">第二型糖尿病</span><span class="tag">憂鬱症</span><span class="tag">真實世界數據</span><span class="tag">副作用</span><span class="tag">酒癮</span><span class="tag">認知衰退</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42928425/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🇬🇧</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>UK臨床實務中Liraglutide定位：專家共識建議週劑型誘導後轉換</h3>
+          <p class="journal-source">Expert review of endocrinology & metabolism</p>
+          <p>UK多學科專家建議：Liraglutide適合5-8%減重目標患者，提議週劑型誘導後轉換每日劑型以因應成本/可及性，但無臨床試驗驗證此序列。</p>
+          <div class="card-footer">
+            <span class="tag">臨床指南</span><span class="tag">肥胖與體重</span><span class="tag">真實世界數據</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43152327/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🍽️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>青少年GLP-1RA治療飲食行為改善：真實世界觀察研究</h3>
+          <p class="journal-source">Obesity facts</p>
+          <p>34名青少年真實世界研究：誘導期(2-8個月)顯著改善渴望、暴飲暴食、情緒性進食、飲食失抑制；維持期(>8個月)僅認知控制持續改善，個體異質性大。</p>
+          <div class="card-footer">
+            <span class="tag">肥胖與體重</span><span class="tag">食慾調控</span><span class="tag">真實世界數據</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43152822/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💎</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>不同GLP-1RA腎結石風險差異：Exenatide降低、Semaglutide輕微增加</h3>
+          <p class="journal-source">European journal of clinical pharmacology</p>
+          <p>TriNetX大型隊列：Exenatide腎結石風險較DPP-4i降低(OR 0.92)，Semaglutide輕微增加(OR 1.04)，Liraglutide/Dulaglutide無差異；Semaglutide風險在男性、BMI<30、腎功能正常者較明顯。</p>
+          <div class="card-footer">
+            <span class="tag">第二型糖尿病</span><span class="tag">副作用</span><span class="tag">真實世界數據</span><span class="tag">慢性腎病</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43142447/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🫀</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>脂肪性肝病患者使用GLP-1RA降低MACE、住院與死亡率</h3>
+          <p class="journal-source">European journal of internal medicine</p>
+          <p>44萬大型真實世界隊列：GLP-1RA使用者1年MACE風險降低28%(aHR 0.72)、住院降低56%(aHR 0.44)、死亡率降低83%(aHR 0.17)，酒精性/代謝相關脂肪肝亞群一致。</p>
+          <div class="card-footer">
+            <span class="tag">MASLD/MASH</span><span class="tag">心血管保護</span><span class="tag">真實世界數據</span><span class="tag">肥胖與體重</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43132666/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧬</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>GRADE試驗糖尿病表型聚類穩定性與治療轉移：Liraglutide促進SIDD向輕型轉變</h3>
+          <p class="journal-source">Diabetes care</p>
+          <p>GRADE試驗事後分析：79.4%患者3年維持基線聚類；Glargine促進SIRD向MOD/MARD轉變；Liraglutide促進SIDD向輕型表型轉變率最高(92.3%)。</p>
+          <div class="card-footer">
+            <span class="tag">第二型糖尿病</span><span class="tag">試驗</span><span class="tag">代謝效應</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43147780/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>SGLT2i心衰處方受資助限制影響：紐西蘭醫院回顧研究</h3>
+          <p class="journal-source">Heart, lung & circulation</p>
+          <p>紐西蘭醫院回顧研究：特殊授權標準限制非糖尿病心衰患者使用Empagliflozin，導致指南推薦治療落實率低。</p>
+          <div class="card-footer">
+            <span class="tag">心血管保護</span><span class="tag">臨床指南</span><span class="tag">真實世界數據</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43139733/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Semaglutide改善MDD動機決策非經由代謝改善：中介分析</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>RCT事後分析：Semaglutide改善MDD患者努力決策(k值降低)，但不經由BMI、體脂、HbA1c、HOMA-IR改善中介，提示中樞獨立機制。</p>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">代謝效應</span><span class="tag">試驗</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43000069/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📚</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>2型糖尿病體重管理策略綜述：生活型態、藥物、手術</h3>
+          <p class="journal-source">Diabetes therapy</p>
+          <p>敘述性綜述：整合生活型態、GLP-1/GIP雙重激動劑、減重手術證據，強調早期體重管理改善胰島素敏感性與保存β細胞功能，需個人化多學科策略。</p>
+          <div class="card-footer">
+            <span class="tag">第二型糖尿病</span><span class="tag">肥胖與體重</span><span class="tag">臨床指南</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43142513/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">第二型糖尿病</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">45</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">肥胖與體重</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:84%"></div></div>
+              <span class="topic-count">38</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">心血管保護</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">18</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">真實世界數據</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">15</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">憂鬱症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:22%"></div></div>
+              <span class="topic-count">10</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">MASLD/MASH</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:13%"></div></div>
+              <span class="topic-count">6</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">酒癮</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">慢性腎病</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">試驗</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">代謝效應</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">副作用</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">跨適應症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">食慾調控</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">成癮行為</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">臨床指南</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">孕期</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:4%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">功能性胃腸</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:4%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">認知衰退</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:2%"></div></div>
+              <span class="topic-count">1</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">GLP-1RA</span><span class="keyword">Semaglutide</span><span class="keyword">Tirzepatide</span><span class="keyword">Retatrutide</span><span class="keyword">心血管保護</span><span class="keyword">肥胖</span><span class="keyword">真實世界證據</span><span class="keyword">MASH</span><span class="keyword">精神健康</span><span class="keyword">青少年</span></div></div>
+
+  <div class="clinic-banner">
+    <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+      <span class="clinic-icon">🏥</span>
+      <div>
+        <div class="clinic-name">李政洋身心診所首頁</div>
+        <div class="clinic-desc">www.leepsyclinic.com</div>
+      </div>
+      <span class="clinic-arrow">→</span>
+    </a>
+    <div class="subscribe-banner">
+      <a href="https://blog.leepsyclinic.com/" class="subscribe-link" target="_blank">
+        <span class="sub-icon">📬</span>
+        <div>
+          <div class="sub-name">訂閱電子報</div>
+          <div class="sub-desc">blog.leepsyclinic.com</div>
+        </div>
+        <span class="sub-arrow">→</span>
+      </a>
+      <a href="https://buymeacoffee.com/CYlee" class="subscribe-link" target="_blank">
+        <span class="sub-icon">☕</span>
+        <div>
+          <div class="sub-name">Buy me a coffee</div>
+          <div class="sub-desc">buymeacoffee.com/CYlee</div>
+        </div>
+        <span class="sub-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3-super-120b-a12b</span>
+    <span><a href="https://github.com/u8901006/GLP1-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
