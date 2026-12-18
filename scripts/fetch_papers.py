@@ -5,12 +5,14 @@ Targets Q1/Q2 journals and covers GLP-1RA, obesity, diabetes, and extension topi
 """
 
 import json
+import os
 import sys
+import time
 import argparse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from urllib.request import urlopen, Request
-from urllib.error import URLError
+from urllib.error import URLError, HTTPError
 from urllib.parse import quote_plus
 
 PUBMED_SEARCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
@@ -82,15 +84,35 @@ def build_queries(days: int = 7) -> list[str]:
     return queries
 
 
+# Optional: an NCBI API key raises PubMed's limit from 3 to 10 requests/s.
+API_KEY = os.environ.get("NCBI_API_KEY", "")
+
+
+def _get(url: str, timeout: int) -> bytes:
+    """GET with retries. PubMed answers HTTP 429 when requests come too fast,
+    which is common from shared GitHub runner IPs; wait and try again."""
+    if API_KEY:
+        url += f"&api_key={quote_plus(API_KEY)}"
+    for attempt in range(5):
+        try:
+            with urlopen(Request(url, headers=HEADERS), timeout=timeout) as resp:
+                return resp.read()
+        except HTTPError as e:
+            if (e.code != 429 and e.code < 500) or attempt == 4:
+                raise
+            retry_after = e.headers.get("Retry-After") if e.headers else None
+            wait = int(retry_after) if retry_after and retry_after.isdigit() else 2 * 2 ** attempt
+            print(f"[WARN] PubMed HTTP {e.code}, retrying in {wait}s", file=sys.stderr)
+            time.sleep(wait)
+
+
 def search_papers(query: str, retmax: int = 20) -> list[str]:
     params = (
         f"?db=pubmed&term={quote_plus(query)}&retmax={retmax}&sort=date&retmode=json"
     )
     url = PUBMED_SEARCH + params
     try:
-        req = Request(url, headers=HEADERS)
-        with urlopen(req, timeout=30) as resp:
-            data = json.loads(resp.read().decode())
+        data = json.loads(_get(url, 30).decode())
         return data.get("esearchresult", {}).get("idlist", [])
     except Exception as e:
         print(f"[ERROR] PubMed search failed: {e}", file=sys.stderr)
@@ -104,9 +126,7 @@ def fetch_details(pmids: list[str]) -> list[dict]:
     params = f"?db=pubmed&id={ids}&retmode=xml"
     url = PUBMED_FETCH + params
     try:
-        req = Request(url, headers=HEADERS)
-        with urlopen(req, timeout=60) as resp:
-            xml_data = resp.read().decode()
+        xml_data = _get(url, 60).decode()
     except Exception as e:
         print(f"[ERROR] PubMed fetch failed: {e}", file=sys.stderr)
         return []
@@ -241,6 +261,7 @@ def main():
     for i, query in enumerate(queries):
         print(f"[INFO] Running query {i + 1}/{len(queries)}...", file=sys.stderr)
         pmids = search_papers(query, retmax=15)
+        time.sleep(0.15 if API_KEY else 0.4)  # stay under PubMed's per-second limit
         all_pmids.update(pmids)
         print(
             f"  Found {len(pmids)} new PMIDs (total unique: {len(all_pmids)})",
