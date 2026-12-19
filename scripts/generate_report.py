@@ -16,7 +16,8 @@ from datetime import datetime, timezone, timedelta
 import httpx
 
 API_BASE = "https://integrate.api.nvidia.com/v1"
-MODEL_NAME = "nvidia/nemotron-3-super-120b-a12b"
+# nemotron-3-super-120b-a12b reached end of life on 2026-10-03 and returns HTTP 410.
+MODEL_NAME = "nvidia/nemotron-3.5-lightning-30b-a3b"
 FALLBACK_MODEL = "nvidia/nemotron-3-ultra-550b-a55b"
 
 SYSTEM_PROMPT = (
