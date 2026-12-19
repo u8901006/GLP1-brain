@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GLP-1 Brain &middot; GLP-1 文獻日報 &middot; 2026年12月20日</title>
+<meta name="description" content="2026年12月20日 GLP-1 受體促效劂文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  .subscribe-banner { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+  .subscribe-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); flex: 1; min-width: 200px; }
+  .subscribe-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .sub-icon { font-size: 28px; flex-shrink: 0; }
+  .sub-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .sub-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .sub-arrow { font-size: 18px; color: var(--accent); font-weight: 700; margin-left: auto; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .subscribe-banner { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧪</div>
+    <div class="header-text">
+      <h1>GLP-1 Brain &middot; GLP-1 文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月20日</span>
+        <span class="badge badge-count">📊 16 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA Nemotron</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本日論文以 GLP-1RA 的心血管、腎臟、睡眠呼吸中止症及精神健康效益為核心，雙受試雙向 Dual/GIP 受體促效劑的臨床數據不斷擴增，安全性與具體族群差異（如年齡、腎功能）成為關注焦點。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">❤️</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>GLP-1 receptor agonist therapy and incident atrial fibrillation in non-diabetic adults with obesity and chronic kidney disease: a propensity matched cohort study.</h3>
+          <p class="journal-source">International journal of cardiology &middot; GLP-1 receptor agonist therapy and incident atrial fibrillation in non-diabetic adults with obesity and chronic kidney disease: a propensity matched cohort study.</p>
+          <p>GLP-1RA 在非糖尿病肥胖合併慢性腎病患者中顯著降低 1 年 AF 發生率 (34.5% 相對風險降低)，且對各 AF 亞型與腦卒中、住院風障均具持續保護作用。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">非糖尿病成年肥胖患者合併慢性腎病 (CKD stages 3-5)</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">GLP-1RA 療法 (semaglutide, liraglutide, tirzepatide)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">未接受 GLP-1RA 治療對照組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">1 年內心房顫動 (AF) 發生率、心律失常、住院風險</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">慢性腎病</span><span class="tag">心血管保護</span><span class="tag">肥胖</span><span class="tag">心房顫動</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42892471/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>Comparative risk of intracerebral hemorrhage with GLP-1 receptor agonists versus SGLT-2 Inhibitors in type 2 diabetes: A propensity-matched real-world cohort study.</h3>
+          <p class="journal-source">Clinical neurology and neurosurgery &middot; Comparative risk of intracerebral hemorrhage with GLP-1 receptor agonists versus SGLT-2 Inhibitors in type 2 diabetes: A propensity-matched real-world cohort study.</p>
+          <p>GLP-1RA 與 SGLT-2i 在 T2DM 病患中 ICH 風險無顯著差異，但 GLP-1RA 較佳於降低腦 infarction 與全因死亡風險，提供關鍵比較安全性資訊。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">2 型糖尿病患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">GLP-1 receptor agonists</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">SGLT-2 inhibitors</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">腦出血 (ICH)、腦 infarction、全因死亡率</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">第二型糖尿病</span><span class="tag">腦血管風險</span><span class="tag">比較安全性</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211363/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">�epatic</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>Safety and efficacy of weekly pemvidutide versus placebo for metabolic dysfunction-associated steatohepatitis (IMPACT): 48-week results from a multicentre, randomised, double-blind, phase 2b study.</h3>
+          <p class="journal-source">The lancet. Gastroenterology & hepatology &middot; Safety and efficacy of weekly pemvidutide versus placebo for metabolic dysfunction-associated steatohepatitis (IMPACT): 48-week results from a multicentre, randomised, double-blind, phase 2b study.</p>
+          <p>pemvidutide (GLP-1/GCG 雙受體促效劑) 在 MASH F2/F3 病患中表現出顯著的肝醣脂減少與組織學改善，48 週數據證實其潛在為首屈一指的 MASH 治療選項。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">代謝機能障礙相關脂肪性肝病 (MASLD) 合併纖維化 Stage F2/F3 病患</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">pemvidutide (GLP-1/GCG 雙受體促效劑)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">安慰劑</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">MASH 解決、纖維化改善、肝脂含量變化</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">MASLD/MASH</span><span class="tag">雙受體促效劑</span><span class="tag">肝臟治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43014327/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>Incretin-based therapies in psychiatry: A landscape analysis of ongoing randomized trials registered on ClinicalTrials.gov.</h3>
+          <p class="journal-source">Journal of psychiatric research &middot; Incretin-based therapies in psychiatry: A landscape analysis of ongoing randomized trials registered on ClinicalTrials.gov.</p>
+          <p>整理目前全球 GLP-1RA/GIP 類藥物在精神領域的 34 頂研 trial，顯示開發高度集中在成癌/成癮行為，僅一家廠商主導非成癮適應症臨床管線。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">精神障礙或成癮行為患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">GLP-1RA 或 GIP/GLP-1 共同促效劑</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">標準精神藥物或安慰劑</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">精神症狀改善、成癮行為變化、代謝參數</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">試驗</span><span class="tag">精神健康</span><span class="tag">成癮行為</span><span class="tag">跨適應症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42962407/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">❤️</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>GLP-1 receptor agonist therapy and incident atrial fibrillation in non-diabetic adults with obesity and chronic kidney disease: a propensity matched cohort study.</h3>
+          <p class="journal-source">International journal of cardiology &middot; GLP-1 receptor agonist therapy and incident atrial fibrillation in non-diabetic adults with obesity and chronic kidney disease: a propensity matched cohort study.</p>
+          <p>同 rank 1 重複項，略有不同標註：實證 GLP-1RA 在非糖尿病肥胖合併 CKD 患者中顯著降低心房顫動風險與住院率，支持其 cardiorenal 保護潛力。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">非糖尿病成年肥胖患者合併慢性腎病</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">GLP-1RA 療法</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">對照組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">心房顫動發生率、住院風險</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">慢性腎病</span><span class="tag">心血管保護</span><span class="tag">肥胖</span><span class="tag">心房顫動</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42892471/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">🌎</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>Obesity: Epidemiology, Risk Factors, Molecular Pathogenesis, Therapeutic Interventions, and Future Perspectives.</h3>
+          <p class="journal-source">MedComm &middot; Obesity: Epidemiology, Risk Factors, Molecular Pathogenesis, Therapeutic Interventions, and Future Perspectives.</p>
+          <p>綜述綜合肥胖病理、現有治療（包括 GLP-1RA/GIP 類藥物）與未來方向，強調需個體化風險/應答分層與長期維持策略。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">成年肥胖人群</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">incretin-based therapies (GLP-1RA/GIPRA)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">生活方式、手術或傳統藥物</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">體重控制、器官結局、生活品質、安全性與耐久性</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">肥胖與體重</span><span class="tag">代謝效應</span><span class="tag">治療指南</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43207867/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>GLP-1 receptor agonist use and mental health outcomes in Medicare beneficiaries with type 2 diabetes: Variation by treatment pattern and obesity status.</h3>
+          <p class="journal-source">Diabetes, obesity & metabolism &middot; GLP-1 receptor agonist use and mental health outcomes in Medicare beneficiaries with type 2 diabetes: Variation by treatment pattern and obesity status.</p>
+          <p>大規模真實世界研究發現 GLP-1RA 使用與總體精神病理風險微增 (HR 1.04)，但風險分佈高度依賴治療模式與肥胖狀態，單用劑與遞增模式顯示較高情緒症狀風險。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">2 型糖尿病患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">GLP-1 receptor agonists</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">其他第二線降糖藥物</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">精神障礙 (憂鬱、物質使用、認知障礙、自殺/自傷)</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">第二型糖尿病</span><span class="tag">精神健康</span><span class="tag">真實世界數據</span><span class="tag">治療模式</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42928425/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#8</span>
+            <span class="emoji-icon">🩺</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>Toward noninvasive assessment and fibrosis-directed therapy in MASLD.</h3>
+          <p class="journal-source">Cell metabolism &middot; Toward noninvasive assessment and fibrosis-directed therapy in MASLD.</p>
+          <p>綜述 MASLD 纖維化評估進展與新藥物（包括 GLP-1RA 類及 resmetirom）開發現狀，論論如何機制導向患者匹配與臨床結局驗證。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">代謝機能障礙相關脂肪性肝病 (MASLD) 病患</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">非侵入性評估與 fibrosis-direct 療法 (如 semaglutide, resmetirom)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統活檢或非特異性治療</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">纖維化回歸、臨床結局 (CAC、死亡率) 非 surrogate 結局</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">MASLD/MASH</span><span class="tag">纖維化</span><span class="tag">精準醫療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43192549/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Glucagon-Like Peptide-1 Receptor Agonists and Anabolic-Androgenic Steroid Use Disorder: A Translational Psychiatric Perspective.</h3>
+          <p class="journal-source">Revista brasileira de psiquiatria (Sao Paulo, Brazil : 1999)</p>
+          <p>探討 GLP-1RA 在藥物使用障礙（特別是 AAS）中的潛在治療價值，指出目前缺乏直接證據，呼籲需更具選擇性的實驗研究。</p>
+          <div class="card-footer">
+            <span class="tag">成癮行為</span><span class="tag">精神健康</span><span class="tag">跨適應症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43191714/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧪</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>AA in Obesity and Metabolic Dysfunction-Associated Steatotic Liver Disease (MASLD) Nonalcoholic Fatty Liver Disease (NAFLD).</h3>
+          <p class="journal-source">Reviews of physiology, biochemistry and pharmacology</p>
+          <p>探討多價不飽和脂肪酸 (AA/PUFA) 在 MASLD/NAFLD 發病機制中的角色，涵蓋炎症、胰島素敏感性與腦肝軸調節。</p>
+          <div class="card-footer">
+            <span class="tag">MASLD/MASH</span><span class="tag">代謝調節</span><span class="tag">脂質代謝</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42834213/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>GLP-1 receptor agonist use and mental health outcomes in Medicare beneficiaries with type 2 diabetes: Variation by treatment pattern and obesity status.</h3>
+          <p class="journal-source">Diabetes, obesity & metabolism</p>
+          <p>重複入 all_papers 以作完整記錄（見 top_picks rank 7），此處略過詳述。</p>
+          <div class="card-footer">
+            <span class="tag">第二型糖尿病</span><span class="tag">精神健康</span><span class="tag">真實世界數據</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42928425/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🍷</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Alcohol consumption, lifestyle behaviors, and emotional well-being during GLP-1 receptor agonist therapy: a post hoc analysis of the several study.</h3>
+          <p class="journal-source">Addictive behaviors</p>
+          <p>在 GLP-1RA 療法中，患者酒精攝入顯著降低、飲食依從性改善，情緒福祉部分項目有正向變化，支持其行為調節潛力。</p>
+          <div class="card-footer">
+            <span class="tag">酒癮</span><span class="tag">行為調節</span><span class="tag">真實世界數據</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43008461/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧬</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>GLP-1, GLP-1R Agonists and Antipsychotic Induced Weight Gain: Opportunity for Precision Medicine?</h3>
+          <p class="journal-source">Acta psychiatrica Scandinavica</p>
+          <p>綜討抗精神病藥物誘發體重增加之機制與 GLP-1RA 的干預潛力，遺傳標記 (rs13429709 等) 可能預測治療響應，開啟精準醫學路徑。</p>
+          <div class="card-footer">
+            <span class="tag">肥胖與體重</span><span class="tag">精準醫學</span><span class="tag">精神健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43209348/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Single‑cell RNA sequencing reveals microglial remodelling associated with the GLP‑1 receptor agonist exendin‑4 in noise‑induced tinnitus.</h3>
+          <p class="journal-source">International journal of molecular medicine</p>
+          <p>動物實驗顯示 EX-4 (GLP-1RA) 透過重構微胶质狀態、調節 NLRP3 與 IL-33 等抗炎因子，緩解噪音誘發之聽覺幻聽，證實 GLP-1RA 在神經炎症調節中的潛力。</p>
+          <div class="card-footer">
+            <span class="tag">認知衰退</span><span class="tag">神經炎症</span><span class="tag">單細胞測序</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43136033/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💡</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Does Hepatic Glucagon Resistance Modify Retatrutide's Advantage? A Hypothesis Prompted by TRIUMPH-1.</h3>
+          <p class="journal-source">Diabetes, obesity & metabolism</p>
+          <p>關於 retatrutide (三重促效劑) 作用機制的假說性探討，涉及肝臟胰高血糖素抵抗對其代謝效益的調節。</p>
+          <div class="card-footer">
+            <span class="tag">代謝效應</span><span class="tag">三重促效劑</span><span class="tag">機制研究</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43206162/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>GLP-1 receptor agonist use and mental health outcomes in Medicare beneficiaries with type 2 diabetes: Variation by treatment pattern and obesity status.</h3>
+          <p class="journal-source">Diabetes, obesity & metabolism</p>
+          <p>重複條目，見上方 all_papers 以作完整歸檔。</p>
+          <div class="card-footer">
+            <span class="tag">第二型糖尿病</span><span class="tag">精神健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42928425/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">肥胖與體重</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">18</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">第二型糖尿病</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:83%"></div></div>
+              <span class="topic-count">15</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">心血管保護</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:66%"></div></div>
+              <span class="topic-count">12</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">慢性腎病</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:55%"></div></div>
+              <span class="topic-count">10</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">MASLD/MASH</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">9</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">睡眠呼吸中止症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:27%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">認知衰退</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:22%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">成癮行為</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:22%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">憂鬱症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">酒癮</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">代謝效應</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">試驗</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">真實世界數據</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">跨適應症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">功能性胃腸</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">副作用</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">精準醫學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">骨質疏鬆</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:5%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">免疫調節</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:5%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">關節炎</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:5%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">癌症風險</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:5%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">食慾調控</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:5%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">臨床指南</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:5%"></div></div>
+              <span class="topic-count">1</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">GLP-1受體促效劑</span><span class="keyword">雙受體促效劑</span><span class="keyword">心血管保護</span><span class="keyword">慢性腎臟病</span><span class="keyword">MASLD/MASH</span><span class="keyword">睡眠呼吸中止症</span><span class="keyword">精神健康</span><span class="keyword">真實世界數據</span><span class="keyword">安全性</span></div></div>
+
+  <div class="clinic-banner">
+    <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+      <span class="clinic-icon">🏥</span>
+      <div>
+        <div class="clinic-name">李政洋身心診所首頁</div>
+        <div class="clinic-desc">www.leepsyclinic.com</div>
+      </div>
+      <span class="clinic-arrow">→</span>
+    </a>
+    <div class="subscribe-banner">
+      <a href="https://blog.leepsyclinic.com/" class="subscribe-link" target="_blank">
+        <span class="sub-icon">📬</span>
+        <div>
+          <div class="sub-name">訂閱電子報</div>
+          <div class="sub-desc">blog.leepsyclinic.com</div>
+        </div>
+        <span class="sub-arrow">→</span>
+      </a>
+      <a href="https://buymeacoffee.com/CYlee" class="subscribe-link" target="_blank">
+        <span class="sub-icon">☕</span>
+        <div>
+          <div class="sub-name">Buy me a coffee</div>
+          <div class="sub-desc">buymeacoffee.com/CYlee</div>
+        </div>
+        <span class="sub-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/GLP1-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
